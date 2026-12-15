@@ -83,6 +83,12 @@ export default function AdminApp() {
     if (token) fetchProducts();
   }, [token]);
 
+  useEffect(() => {
+    if (!statusMsg) return;
+    const timer = setTimeout(() => setStatusMsg(''), 4000);
+    return () => clearTimeout(timer);
+  }, [statusMsg]);
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError('');
@@ -106,6 +112,7 @@ export default function AdminApp() {
   function handleLogout() {
     setToken(null);
     setUser(null);
+    setStatusMsg('');
     localStorage.removeItem('nike_admin_token');
     localStorage.removeItem('nike_admin_user');
   }
