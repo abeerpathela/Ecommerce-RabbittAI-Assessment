@@ -16,9 +16,10 @@ An admin-only E-Commerce Inventory Management System built for a D2C brand (**Ni
 ---
 
 ## Live Deployed Links
-- **Admin Web App**: _Add deployed URL after hosting (e.g., Vercel)_
-- **Agentic JSON Base URL**: _Add deployed backend URL (e.g., Render/Railway)_
-- **MCP Server**: `mcp-server/` (stdio transport via `mcp-server/mcp.json`)
+- **Admin Web App (Frontend)**: https://ecommerce-rabbitt-ai-assessment.vercel.app
+- **Agentic JSON Base URL (Backend)**: https://ecommerce-rabbittai-assessment.onrender.com
+- **Agent Discovery Manifest**: https://ecommerce-rabbittai-assessment.onrender.com/api/agent/manifest
+- **MCP Server**: `mcp-server/` (stdio transport via [mcp-server/mcp.json](mcp-server/mcp.json))
 
 ---
 
@@ -81,15 +82,15 @@ Use `mcp-server/mcp.json` in your MCP client (e.g., Claude Desktop, Cursor, or A
 ## Sample Agentic JSON `curl` Requests
 ```bash
 # 1. Discover Agentic API Manifest
-curl http://localhost:5000/api/agent/manifest
+curl https://ecommerce-rabbittai-assessment.onrender.com/api/agent/manifest
 
 # 2. Agent Login (exchange API key for JWT)
-curl -X POST http://localhost:5000/api/agent/auth/login \
+curl -X POST https://ecommerce-rabbittai-assessment.onrender.com/api/agent/auth/login \
   -H "Content-Type: application/json" \
   -d '{"apiKey":"agt_admin_demo_key_2026"}'
 
 # 3. Read Inventory as Agent
-curl http://localhost:5000/api/agent/inventory \
+curl https://ecommerce-rabbittai-assessment.onrender.com/api/agent/inventory \
   -H "x-api-key: agt_admin_demo_key_2026"
 ```
 
