@@ -197,8 +197,8 @@ router.post('/execute', requireHumanAuth, async (req: AuthRequest, res) => {
 
   // 7. Prompt CRUD - READ (default)
   const where: any = {};
-  if (lower.includes('low stock')) where.status = 'LOW_STOCK';
-  if (lower.includes('out of stock')) where.status = 'OUT_OF_STOCK';
+  if (lower.includes('low stock')) where.status = { in: ['LOW_STOCK', 'OUT_OF_STOCK'] };
+  else if (lower.includes('out of stock')) where.status = 'OUT_OF_STOCK';
   if (lower.includes('footwear')) where.category = 'Footwear';
   if (lower.includes('apparel')) where.category = 'Apparel';
   if (lower.includes('running')) where.category = 'Running';
