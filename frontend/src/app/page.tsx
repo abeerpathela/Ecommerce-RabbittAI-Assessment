@@ -537,6 +537,30 @@ export default function AdminApp() {
                       </div>
                     </div>
                   </>
+                ) : promptResult.intent === 'DOWNLOAD' && promptResult.result ? (
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-emerald-400">{promptResult.result.message}</p>
+                      <p className="text-xs text-slate-400 mt-1">Triggered via natural language prompt</p>
+                    </div>
+                    <button
+                      onClick={() => handleDownload(promptResult.result.type, promptResult.result.format)}
+                      className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold"
+                    >
+                      <Download className="w-4 h-4" /> Download .{promptResult.result.format}
+                    </button>
+                  </div>
+                ) : promptResult.intent === 'UPLOAD_TRIGGER' && promptResult.result ? (
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-sky-400">{promptResult.result.message}</p>
+                      <p className="text-xs text-slate-400 mt-1">Select a .xlsx or .csv file to upsert inventory</p>
+                    </div>
+                    <label className="flex items-center gap-2 px-4 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-lg text-xs font-semibold cursor-pointer">
+                      <Upload className="w-4 h-4" /> Choose File
+                      <input type="file" accept=".xlsx,.csv" onChange={handleExcelUpload} className="hidden" />
+                    </label>
+                  </div>
                 ) : (
                   <pre className="text-xs text-emerald-300 overflow-x-auto p-4 bg-slate-950 rounded-lg">
                     {JSON.stringify(promptResult, null, 2)}
