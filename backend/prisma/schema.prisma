@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ANALYST") // ADMIN | INVENTORY_MANAGER | ANALYST
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Agent {
+  id         String    @id @default(cuid())
+  name       String
+  apiKey     String    @unique
+  role       String    @default("AGENT_READONLY") // AGENT_ADMIN | AGENT_MANAGER | AGENT_READONLY
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  sku          String   @unique
+  name         String
+  brand        String   @default("Nike")
+  category     String
+  price        Float
+  cost         Float
+  stock        Int      @default(0)
+  reorderLevel Int      @default(15)
+  status       String   @default("ACTIVE") // ACTIVE | LOW_STOCK | OUT_OF_STOCK | ARCHIVED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sales        Sale[]
+}
+
+model Sale {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity    Int
+  unitPrice   Float
+  totalAmount Float
+  channel     String   @default("D2C_WEB") // D2C_WEB | APP | MARKETPLACE | RETAIL
+  soldAt      DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorType String   // HUMAN | AGENT
+  actorId   String
+  action    String
+  resource  String
+  details   String?
+  createdAt DateTime @default(now())
+}

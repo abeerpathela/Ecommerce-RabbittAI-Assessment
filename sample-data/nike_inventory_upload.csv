@@ -1,0 +1,6 @@
+sku,name,brand,category,price,cost,stock,reorderLevel
+NK-JRD-011,Air Jordan 1 Mid,Nike,Footwear,125,45,95,20
+NK-MET9-012,Nike Metcon 9 Training,Nike,Footwear,150,55,42,15
+NK-PHX-013,Nike Sportswear Phoenix Fleece,Nike,Apparel,75,26,130,25
+NK-HER-014,Nike Heritage Crossbody Bag,Nike,Accessories,32,10,60,15
+NK-AF1-001,Nike Air Force 1 '07,Nike,Footwear,115,42,160,25
